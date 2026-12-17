@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — H&amp;H Boutique</title>
+  <meta name="description" content="Complete your H&amp;H Boutique order through WhatsApp." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: '#211B19',
+            warmblack: '#292321',
+            gold: '#B88A52',
+            champagne: '#E8D2B5',
+            ivory: '#FAF7F1',
+            cream: '#F1EADF',
+            taupe: '#8C8176'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'Lato', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/checkout.js"></script>
+</head>
+<body class="bg-ivory text-espresso antialiased">
+  <div id="page-loader" class="page-loader" aria-hidden="true">
+    <span class="font-serif text-3xl tracking-[0.22em] text-espresso font-semibold">H<span class="text-gold italic">&amp;</span>H</span>
+    <div class="page-loader-line"></div>
+  </div>
+
+  <div id="hh-announcement"></div>
+  <div id="hh-header"></div>
+
+  <main class="py-10 sm:py-16 px-4 sm:px-6 lg:px-10">
+    <div class="max-w-6xl mx-auto space-y-10">
+      <div class="space-y-2 border-b border-espresso/10 pb-6">
+        <p class="text-[11px] uppercase tracking-[0.26em] text-gold font-medium">Boutique Checkout</p>
+        <h1 class="font-serif text-4xl sm:text-5xl font-medium text-espresso">Complete Your Order</h1>
+        <p class="text-sm text-taupe">Submit your delivery details to continue the order through WhatsApp.</p>
+      </div>
+
+      <!-- Empty Bag State -->
+      <div id="checkout-empty" class="hidden bg-white rounded-[26px] border border-espresso/10 p-10 sm:p-16 text-center space-y-4">
+        <div class="w-16 h-16 mx-auto rounded-[20px] bg-cream flex items-center justify-center text-gold">
+          <i data-lucide="shopping-bag" class="w-7 h-7"></i>
+        </div>
+        <h2 class="font-serif text-3xl font-medium text-espresso">Your shopping bag is currently empty</h2>
+        <p class="text-sm text-taupe max-w-md mx-auto">Add a piece from our curated collection before proceeding to checkout.</p>
+        <div class="pt-2">
+          <a href="shop.html" class="btn btn-primary">Explore Collection</a>
+        </div>
+      </div>
+
+      <!-- Checkout Grid -->
+      <div id="checkout-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <!-- Delivery Form -->
+        <form id="checkout-form" class="lg:col-span-7 bg-white rounded-[26px] border border-espresso/10 p-6 sm:p-9 space-y-6">
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-espresso">Delivery Information</h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="sm:col-span-2 space-y-1.5">
+              <label for="co-name" class="text-xs uppercase tracking-[0.16em] text-taupe font-medium">Full Name</label>
+              <input id="co-name" name="fullName" type="text" required placeholder="e.g., Ananya Sharma" class="input-luxury" />
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="co-phone" class="text-xs uppercase tracking-[0.16em] text-taupe font-medium">Phone Number</label>
+              <input id="co-phone" name="phone" type="tel" required placeholder="+91 98765 43210" class="input-luxury" />
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="co-email" class="text-xs uppercase tracking-[0.16em] text-taupe font-medium">Email</label>
+              <input id="co-email" name="email" type="email" required placeholder="ananya@example.com" class="input-luxury" />
+            </div>
+
+            <div class="sm:col-span-2 space-y-1.5">
+              <label for="co-address" class="text-xs uppercase tracking-[0.16em] text-taupe font-medium">Delivery Address</label>
+              <input id="co-address" name="address" type="text" required placeholder="House / Flat No., Street, Landmark" class="input-luxury" />
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="co-city" class="text-xs uppercase tracking-[0.16em] text-taupe font-medium">City</label>
+              <input id="co-city" name="city" type="text" required placeholder="Mumbai" class="input-luxury" />
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="co-state" class="text-xs uppercase tracking-[0.16em] text-taupe font-medium">State</label>
+              <input id="co-state" name="state" type="text" required placeholder="Maharashtra" class="input-luxury" />
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="co-pin" class="text-xs uppercase tracking-[0.16em] text-taupe font-medium">PIN Code</label>
+              <input id="co-pin" name="pincode" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required placeholder="400001" class="input-luxury" />
+            </div>
+          </div>
+
+          <div class="rounded-[18px] bg-cream/65 border border-espresso/10 p-4 flex items-center gap-3 text-xs text-warmblack/85">
+            <i data-lucide="message-circle" class="w-4 h-4 text-gold shrink-0"></i>
+            <span>Submitting opens WhatsApp with your product selections and delivery address for order confirmation.</span>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-full h-12">
+            Place Order on WhatsApp
+          </button>
+        </form>
+
+        <!-- Order Summary -->
+        <aside class="lg:col-span-5 bg-cream/65 rounded-[26px] border border-espresso/10 p-6 sm:p-8 space-y-6 lg:sticky lg:top-24">
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-espresso">Order Summary</h2>
+          <div id="checkout-items" class="space-y-3.5 max-h-[360px] overflow-y-auto pr-1"></div>
+
+          <div class="pt-4 border-t border-espresso/10 space-y-2.5 text-sm">
+            <div class="flex items-center justify-between text-taupe">
+              <span>Subtotal</span>
+              <span id="checkout-subtotal" class="font-medium text-espresso"></span>
+            </div>
+            <div class="flex items-center justify-between text-taupe">
+              <span>Delivery Charge</span>
+              <span id="checkout-delivery" class="font-medium text-espresso"></span>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-espresso/10 text-lg font-semibold text-espresso">
+              <span>Final Total</span>
+              <span id="checkout-total"></span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="hh-overlays"></div>
+  <div id="hh-footer"></div>
+</body>
+</html>

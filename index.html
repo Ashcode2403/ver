@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>H&amp;H Boutique — Modern Luxury Fashion</title>
+  <meta name="description" content="H&amp;H Boutique — Explore timeless elegance, contemporary luxury silhouettes, artisanal ethnic couture, and refined modern fashion." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: '#211B19',
+            warmblack: '#292321',
+            gold: '#B88A52',
+            champagne: '#E8D2B5',
+            ivory: '#FAF7F1',
+            cream: '#F1EADF',
+            taupe: '#8C8176'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'Lato', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Design System -->
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- GSAP, ScrollTrigger & Lucide -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <!-- App Modules -->
+  <script defer src="js/data.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/home.js"></script>
+</head>
+<body class="bg-ivory text-espresso antialiased">
+  <!-- Elegant Preloader -->
+  <div id="page-loader" class="page-loader" aria-hidden="true">
+    <span class="font-serif text-3xl tracking-[0.22em] text-espresso font-semibold">H<span class="text-gold italic">&amp;</span>H</span>
+    <div class="page-loader-line"></div>
+  </div>
+
+  <!-- Announcement Bar + Sticky Header -->
+  <div id="hh-announcement"></div>
+  <div id="hh-header"></div>
+
+  <main>
+    <!-- ====================================================================
+         1. Cinematic Hero Section
+         ==================================================================== -->
+    <section class="px-3 sm:px-6 lg:px-10 pt-3 sm:pt-4 pb-10">
+      <div class="max-w-[1400px] mx-auto">
+        <div class="hero-frame relative flex items-end md:items-center">
+          <img
+            src="assets/images/hero-editorial.jpg"
+            alt="H&H Boutique model in ivory silk organza couture ensemble"
+            class="hero-media"
+          />
+          <div class="hero-scrim"></div>
+
+          <div class="relative z-10 w-full px-6 sm:px-10 lg:px-16 py-12 sm:py-16 lg:py-20">
+            <div class="max-w-xl space-y-4 sm:space-y-5 text-ivory">
+              <p class="hero-eyebrow inline-flex items-center gap-3 text-[11px] sm:text-xs font-medium uppercase tracking-[0.3em] text-champagne">
+                <span class="w-7 h-px bg-gold inline-block"></span>
+                <span>THE NEW COLLECTION</span>
+              </p>
+
+              <h1 class="hero-title font-serif text-4xl sm:text-6xl lg:text-[4.25rem] font-medium leading-[1.02] tracking-[0.02em] text-ivory">
+                TIMELESS ELEGANCE
+              </h1>
+
+              <p class="hero-subtitle font-serif italic text-xl sm:text-2xl text-champagne/95">
+                Discover Your Signature Style
+              </p>
+
+              <p class="hero-desc text-sm sm:text-base text-ivory/85 max-w-md leading-relaxed">
+                Explore a curated collection of beautiful fashion designed to make every moment special.
+              </p>
+
+              <div class="hero-ctas flex flex-wrap items-center gap-3.5 pt-2">
+                <a href="shop.html" class="btn btn-ivory">
+                  EXPLORE COLLECTION
+                </a>
+                <a href="#new-arrivals" class="btn btn-outline-light">
+                  DISCOVER NEW ARRIVALS
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         2. Shop by Category (Editorial Asymmetric Grid)
+         ==================================================================== -->
+    <section class="py-14 sm:py-20 px-4 sm:px-6 lg:px-10">
+      <div class="max-w-7xl mx-auto space-y-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4" data-reveal>
+          <div class="space-y-2">
+            <p class="text-[11px] uppercase tracking-[0.26em] text-gold font-medium">Curated Silhouettes</p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-medium text-espresso">Shop by Category</h2>
+          </div>
+          <a href="shop.html" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-medium text-espresso hover:text-gold transition-colors">
+            <span>View All Categories</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <div id="categories-grid" class="grid grid-cols-2 lg:grid-cols-12 gap-4 sm:gap-6" data-stagger-grid></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. New Arrivals (4 cols desktop, 2-3 tablet, 2 mobile)
+         ==================================================================== -->
+    <section id="new-arrivals" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-10 bg-cream/45">
+      <div class="max-w-7xl mx-auto space-y-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4" data-reveal>
+          <div class="space-y-2">
+            <p class="text-[11px] uppercase tracking-[0.26em] text-gold font-medium">Just Landed</p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-medium text-espresso">New Arrivals</h2>
+          </div>
+          <a href="shop.html?filter=new-arrivals" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-medium text-espresso hover:text-gold transition-colors">
+            <span>Shop New Season</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <div id="new-arrivals-grid" class="new-arrivals-carousel grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6" data-stagger-grid></div>
+      </div>
+    </section>
+
+
+
+    <!-- ====================================================================
+         7. Promotional Campaign Banner
+         ==================================================================== -->
+    <section class="py-14 sm:py-20 px-4 sm:px-6 lg:px-10">
+      <div class="max-w-7xl mx-auto">
+        <div class="relative rounded-[30px] overflow-hidden min-h-[420px] sm:min-h-[480px] flex items-center bg-espresso shadow-lg" data-reveal>
+          <img
+            src="assets/images/promo-banner.jpg"
+            alt="Evening silk gown walking past travertine arches"
+            loading="lazy"
+            class="absolute inset-0 w-full h-full object-cover object-center"
+          />
+          <div class="absolute inset-0 bg-gradient-to-r from-[#211B19]/90 via-[#211B19]/65 to-[#211B19]/20"></div>
+
+          <div class="relative z-10 max-w-xl px-7 sm:px-14 py-12 space-y-5 text-ivory">
+            <p class="text-[11px] uppercase tracking-[0.28em] text-champagne">Evening &amp; Festive Edit</p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-medium leading-[1.08]">
+              YOUR NEXT FAVOURITE LOOK IS WAITING
+            </h2>
+            <p class="text-sm sm:text-base text-ivory/85">
+              Explore styles that celebrate your individuality.
+            </p>
+            <div class="pt-1">
+              <a href="shop.html" class="btn btn-gold">
+                SHOP NOW
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         8. Customer Testimonials Carousel
+         ==================================================================== -->
+    <section class="py-14 sm:py-20 px-4 sm:px-6 lg:px-10 bg-cream/45">
+      <div class="max-w-4xl mx-auto text-center space-y-8" data-reveal>
+        <div class="space-y-2">
+          <p class="text-[11px] uppercase tracking-[0.26em] text-gold font-medium">Client Voices</p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-medium text-espresso">Worn &amp; Cherished</h2>
+        </div>
+
+        <div class="bg-white rounded-[26px] border border-espresso/10 p-7 sm:p-12 shadow-sm space-y-6">
+          <div id="testimonial-stars" class="flex items-center justify-center gap-1.5 text-gold"></div>
+          <blockquote id="testimonial-quote" class="font-serif italic text-xl sm:text-2xl text-espresso leading-relaxed"></blockquote>
+          <div class="space-y-1">
+            <p id="testimonial-author" class="text-sm font-semibold tracking-[0.08em] uppercase text-espresso"></p>
+            <p id="testimonial-item" class="text-xs text-taupe"></p>
+          </div>
+
+          <div class="flex items-center justify-center gap-4 pt-2">
+            <button id="testimonial-prev" type="button" class="w-10 h-10 rounded-[14px] border border-espresso/15 flex items-center justify-center text-espresso hover:bg-espresso hover:text-ivory transition-colors" aria-label="Previous testimonial">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <div id="testimonial-dots" class="flex items-center gap-2"></div>
+            <button id="testimonial-next" type="button" class="w-10 h-10 rounded-[14px] border border-espresso/15 flex items-center justify-center text-espresso hover:bg-espresso hover:text-ivory transition-colors" aria-label="Next testimonial">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         9. Instagram Gallery
+         ==================================================================== -->
+
+
+    <!-- ====================================================================
+         10. Newsletter
+         ==================================================================== -->
+    <section class="py-14 sm:py-20 px-4 sm:px-6 lg:px-10">
+      <div class="max-w-5xl mx-auto bg-cream rounded-[30px] border border-espresso/10 px-6 sm:px-14 py-12 sm:py-16 text-center space-y-6" data-reveal>
+        <p class="text-[11px] uppercase tracking-[0.28em] text-gold font-medium">Private Invitation</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-medium text-espresso max-w-2xl mx-auto leading-tight">
+          A LITTLE MORE ELEGANCE IN YOUR INBOX
+        </h2>
+        <p class="text-sm sm:text-base text-taupe max-w-xl mx-auto">
+          Be the first to discover new collections, exclusive styles, and special offers.
+        </p>
+
+        <form id="newsletter-form" class="max-w-lg mx-auto flex flex-col sm:flex-row gap-3 pt-2">
+          <label for="newsletter-email" class="sr-only">Email address</label>
+          <input
+            id="newsletter-email"
+            type="email"
+            required
+            placeholder="Enter your email address"
+            class="input-luxury flex-1"
+          />
+          <button type="submit" class="btn btn-primary shrink-0">
+            Subscribe
+          </button>
+        </form>
+        <p id="newsletter-feedback" class="hidden text-sm text-espresso font-medium pt-1"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Overlays & Footer -->
+  <div id="hh-overlays"></div>
+  <div id="hh-footer"></div>
+</body>
+</html>

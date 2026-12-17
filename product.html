@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details — H&amp;H Boutique</title>
+  <meta name="description" content="Explore garment details, craftsmanship, sizing, and styling notes from H&amp;H Boutique." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: '#211B19',
+            warmblack: '#292321',
+            gold: '#B88A52',
+            champagne: '#E8D2B5',
+            ivory: '#FAF7F1',
+            cream: '#F1EADF',
+            taupe: '#8C8176'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'Lato', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/product.js"></script>
+</head>
+<body class="bg-ivory text-espresso antialiased">
+  <div id="page-loader" class="page-loader" aria-hidden="true">
+    <span class="font-serif text-3xl tracking-[0.22em] text-espresso font-semibold">H<span class="text-gold italic">&amp;</span>H</span>
+    <div class="page-loader-line"></div>
+  </div>
+
+  <div id="hh-announcement"></div>
+  <div id="hh-header"></div>
+
+  <main class="py-8 sm:py-14 px-4 sm:px-6 lg:px-10">
+    <div class="max-w-7xl mx-auto space-y-16">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-taupe">
+        <a href="index.html" class="hover:text-espresso transition-colors">Home</a>
+        <span>/</span>
+        <a href="shop.html" class="hover:text-espresso transition-colors">Shop</a>
+        <span>/</span>
+        <span id="pdp-breadcrumb-name" class="text-espresso font-medium truncate"></span>
+      </nav>
+
+      <!-- Two-Column Product Details -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
+        <!-- Left: Gallery -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="rounded-[26px] overflow-hidden bg-cream border border-espresso/8 aspect-[3/4] relative">
+            <img
+              id="pdp-main-image"
+              src=""
+              alt=""
+              class="w-full h-full object-cover object-top transition-opacity duration-300"
+            />
+            <span id="pdp-badge" class="hidden badge-luxury bg-ivory/95 text-espresso border border-espresso/10 absolute top-4 left-4"></span>
+          </div>
+
+          <div id="pdp-thumbnails" class="grid grid-cols-4 gap-3"></div>
+        </div>
+
+        <!-- Right: Info & Controls -->
+        <div class="lg:col-span-6 space-y-7 lg:sticky lg:top-24">
+          <div class="space-y-3 pb-6 border-b border-espresso/10">
+            <p id="pdp-category" class="text-xs uppercase tracking-[0.24em] text-gold font-medium"></p>
+            <h1 id="pdp-title" class="font-serif text-3xl sm:text-5xl font-medium text-espresso leading-tight"></h1>
+
+            <div class="flex items-baseline gap-3 pt-1">
+              <span id="pdp-price" class="text-2xl font-semibold text-espresso"></span>
+              <span id="pdp-original-price" class="hidden text-base text-taupe line-through"></span>
+              <span id="pdp-discount-pill" class="hidden px-2.5 py-1 rounded-[10px] bg-champagne/60 text-espresso text-[11px] font-medium tracking-wide"></span>
+            </div>
+
+            <p id="pdp-description" class="text-sm sm:text-base text-warmblack/85 leading-relaxed pt-2"></p>
+          </div>
+
+          <!-- Colour Selection -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-xs uppercase tracking-[0.18em]">
+              <span class="text-taupe">Colour</span>
+              <span id="pdp-selected-color-label" class="font-medium text-espresso"></span>
+            </div>
+            <div id="pdp-colors" class="flex flex-wrap items-center gap-3"></div>
+          </div>
+
+          <!-- Size Selection -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-xs uppercase tracking-[0.18em]">
+              <span class="text-taupe">Select Size</span>
+              <span id="pdp-selected-size-label" class="font-medium text-espresso"></span>
+            </div>
+            <div id="pdp-sizes" class="flex flex-wrap items-center gap-2.5"></div>
+          </div>
+
+          <!-- Quantity + Action Buttons -->
+          <div class="space-y-3 pt-2">
+            <div class="flex flex-wrap sm:flex-nowrap items-stretch gap-3">
+              <!-- Quantity Selector -->
+              <div class="inline-flex items-center rounded-[14px] border border-espresso/20 bg-white h-12 px-1">
+                <button id="pdp-qty-dec" type="button" class="w-10 h-full flex items-center justify-center text-espresso hover:text-gold text-lg" aria-label="Decrease quantity">−</button>
+                <span id="pdp-qty-val" class="w-10 text-center text-sm font-semibold">1</span>
+                <button id="pdp-qty-inc" type="button" class="w-10 h-full flex items-center justify-center text-espresso hover:text-gold text-lg" aria-label="Increase quantity">+</button>
+              </div>
+
+              <!-- Add to Cart -->
+              <button id="pdp-add-to-cart" type="button" class="btn btn-primary flex-1 h-12">
+                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                <span>Add to Cart</span>
+              </button>
+
+              <!-- Wishlist -->
+              <button id="pdp-wishlist-btn" type="button" class="w-12 h-12 rounded-[14px] border border-espresso/20 bg-white flex items-center justify-center text-espresso hover:border-gold transition-colors shrink-0" aria-label="Save to wishlist">
+                <i data-lucide="heart" class="w-5 h-5"></i>
+              </button>
+            </div>
+
+            <!-- Buy Now Demo -->
+            <button id="pdp-buy-now" type="button" class="btn btn-gold w-full h-12">
+              Buy Now — WhatsApp Checkout
+            </button>
+          </div>
+
+          <!-- Delivery, Product Details, Care Instructions -->
+          <div class="space-y-4 pt-4">
+            <div class="rounded-[20px] bg-cream/70 border border-espresso/10 p-5 flex items-start gap-3.5">
+              <i data-lucide="truck" class="w-5 h-5 text-gold shrink-0 mt-0.5"></i>
+              <div class="space-y-1">
+                <h2 class="text-xs uppercase tracking-[0.2em] font-semibold text-espresso">Boutique Delivery</h2>
+                <p id="pdp-delivery" class="text-sm text-warmblack/80"></p>
+              </div>
+            </div>
+
+            <div class="rounded-[20px] bg-white border border-espresso/10 p-5 space-y-3">
+              <h2 class="text-xs uppercase tracking-[0.2em] font-semibold text-espresso">Garment Details</h2>
+              <ul id="pdp-details-list" class="space-y-2 text-sm text-warmblack/85 list-disc list-inside"></ul>
+            </div>
+
+            <div class="rounded-[20px] bg-white border border-espresso/10 p-5 space-y-2">
+              <h2 class="text-xs uppercase tracking-[0.2em] font-semibold text-espresso">Care Instructions</h2>
+              <p id="pdp-care" class="text-sm text-warmblack/80"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Related Products -->
+      <section class="pt-10 border-t border-espresso/10 space-y-8">
+        <div class="flex items-end justify-between gap-4">
+          <div class="space-y-1.5">
+            <p class="text-[11px] uppercase tracking-[0.26em] text-gold font-medium">Complete the Wardrobe</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-medium text-espresso">You May Also Love</h2>
+          </div>
+          <a href="shop.html" class="text-xs uppercase tracking-[0.2em] font-medium text-espresso hover:text-gold transition-colors">
+            View All
+          </a>
+        </div>
+        <div id="pdp-related-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="hh-overlays"></div>
+  <div id="hh-footer"></div>
+</body>
+</html>

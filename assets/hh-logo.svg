@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" fill="none" role="img" aria-label="H&amp;H Boutique">
+  <g fill="#211B19">
+    <text x="130" y="34" text-anchor="middle" font-family="'Cormorant Garamond', 'Playfair Display', Georgia, serif" font-size="30" font-weight="600" letter-spacing="5">H<tspan fill="#B88A52" font-style="italic" font-size="25">&amp;</tspan>H</text>
+    <line x1="68" y1="43" x2="104" y2="43" stroke="#B88A52" stroke-width="0.85" stroke-opacity="0.75"/>
+    <circle cx="130" cy="43" r="1.4" fill="#B88A52"/>
+    <line x1="156" y1="43" x2="192" y2="43" stroke="#B88A52" stroke-width="0.85" stroke-opacity="0.75"/>
+    <text x="130" y="57" text-anchor="middle" font-family="'Inter', 'Lato', sans-serif" font-size="9.5" font-weight="500" letter-spacing="5.5">BOUTIQUE</text>
+  </g>
+</svg>
